@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Card</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --btn-secondary: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      margin-bottom: 16px;
+      background: var(--btn-secondary);
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+    .role { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      transition: transform 0.1s ease, background 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--btn-secondary); color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Upload photo.jpg to your repo, or replace src with an external image URL -->
+    <img src="photo.jpg" alt="Profile Photo" class="avatar" onerror="this.style.display='none'" />
+
+    <h1 id="display-name">Your Name</h1>
+    <p class="role" id="display-role">Your Title • Company</p>
+
+    <!-- Smart Save Contact Button -->
+    <a id="save-btn" href="contact.vcf" class="btn btn-primary">Save Contact</a>
+
+    <!-- Add or remove custom links below -->
+    <a href="https://yourwebsite.com" target="_blank" class="btn btn-secondary">Website</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="btn btn-secondary">LinkedIn</a>
+    <a href="https://instagram.com/yourhandle" target="_blank" class="btn btn-secondary">Instagram</a>
+
+    <p class="hint" id="os-hint"></p>
+  </div>
+
+  <script>
+    // 1. FILL IN YOUR CONTACT DETAILS HERE
+    const CONTACT = {
+      name: "Albert Alvarez",
+      phone: "+18452874585",
+     // email: "alvarez1224@gmail.com",
+     // company: "Xempt From Norm Enterprises",
+     // title: "Founder",
+     // website: "https://yourwebsite.com",
+      vcfFile: "Albert Alvarez.vcf" // Must match the exact filename in your GitHub repo
+    };
+
+    // Update page header automatically
+    document.getElementById("display-name").textContent = CONTACT.name;
+    document.getElementById("display-role").textContent =
+      [CONTACT.title, CONTACT.company].filter(Boolean).join(" • ");
+
+    const saveBtn = document.getElementById("save-btn");
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      // Opens Android Contacts directly with fields pre-filled (no file download needed)
+      const params = new URLSearchParams({
+        name: CONTACT.name,
+        phone: CONTACT.phone,
+        email: CONTACT.email,
+        company: CONTACT.company,
+        job_title: CONTACT.title,
+        website: CONTACT.website
+      });
+      saveBtn.href = `intent://contacts/people#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.${params.toString().replace(/&/g, ";S.")};end`;
+    } else {
+      // iPhone / Desktop uses the native vCard stream from GitHub Pages
+      saveBtn.href = CONTACT.vcfFile;
+    }
+  </script>
+</body>
+</html>
