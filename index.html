@@ -110,10 +110,10 @@
       const params = new URLSearchParams({
         name: CONTACT.name,
         phone: CONTACT.phone,
-        email: CONTACT.email,
-        company: CONTACT.company,
-        job_title: CONTACT.title,
-        website: CONTACT.website
+     //   email: CONTACT.email,
+     //   company: CONTACT.company,
+      //  job_title: CONTACT.title,
+     //   website: CONTACT.website
       });
       saveBtn.href = `intent://contacts/people#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.${params.toString().replace(/&/g, ";S.")};end`;
     } else {
