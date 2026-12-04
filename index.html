@@ -35,8 +35,8 @@
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
     }
     .avatar {
-      width: 104px;
-      height: 104px;
+      width: 150px;
+      height: 150px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--accent);
@@ -85,40 +85,32 @@
     <p class="hint" id="os-hint"></p>
   </div>
 
-  <script>
-    // 1. FILL IN YOUR CONTACT DETAILS HERE
+ <script>
     const CONTACT = {
       name: "Albert Alvarez",
       phone: "+18452874585",
-     // email: "alvarez1224@gmail.com",
-     // company: "Xempt From Norm Enterprises",
-     // title: "Founder",
-     // website: "https://yourwebsite.com",
-      vcfFile: "Albert Alvarez.vcf" // Must match the exact filename in your GitHub repo
+      // email: "alvarez1224@gmail.com",
+      // company: "Xempt From Norm Enterprises",
+      // title: "Founder",
+      // website: "https://yourwebsite.com",
+      vcfFile: "Albert Alvarez.vcf"
     };
 
-    // Update page header automatically
     document.getElementById("display-name").textContent = CONTACT.name;
-    document.getElementById("display-role").textContent =
-      [CONTACT.title, CONTACT.company].filter(Boolean).join(" • ");
+    const roleText = [CONTACT.title, CONTACT.company].filter(Boolean).join(" • ");
+    const roleEl = document.getElementById("display-role");
+    if (roleText) {
+      roleEl.textContent = roleText;
+    } else {
+      roleEl.style.display = "none";
+    }
 
     const saveBtn = document.getElementById("save-btn");
-    const isAndroid = /Android/i.test(navigator.userAgent);
+    saveBtn.href = encodeURI(CONTACT.vcfFile);
 
-    if (isAndroid) {
-      // Opens Android Contacts directly with fields pre-filled (no file download needed)
-      const params = new URLSearchParams({
-        name: CONTACT.name,
-        phone: CONTACT.phone,
-     //   email: CONTACT.email,
-     //   company: CONTACT.company,
-      //  job_title: CONTACT.title,
-     //   website: CONTACT.website
-      });
-      saveBtn.href = `intent://contacts/people#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.${params.toString().replace(/&/g, ";S.")};end`;
-    } else {
-      // iPhone / Desktop uses the native vCard stream from GitHub Pages
-      saveBtn.href = CONTACT.vcfFile;
+    const hintEl = document.getElementById("os-hint");
+    if (/Android/i.test(navigator.userAgent)) {
+      hintEl.textContent = "Tap Open after download to save to Contacts";
     }
   </script>
 </body>
